@@ -1,0 +1,83 @@
+﻿<!doctype html>
+<html lang="en" class="menu-document">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the J’s Delivery menu.">
+  <title>Our Menu | J’s Delivery</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="menu.css">
+  <script src="menu-data.js" defer></script>
+  <script src="basket-store.js" defer></script>
+  <script src="menu.js" defer></script>
+</head>
+<body class="menu-page menu-ordering">
+  <header class="menu-header">
+    <div class="menu-shell menu-header-inner">
+      <a class="home-link" href="index.html">Home</a>
+      <a class="menu-brand" href="index.html">J’s Delivery</a>
+      <a class="basket-toggle" id="basket-toggle" href="basket.html" aria-label="Basket, 0 items">
+        <span class="basket-icon" aria-hidden="true"></span>
+        <span class="basket-count" id="basket-count" aria-hidden="true">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="menu-shell">
+    <div class="menu-intro">
+      <h1>Our Menu</h1>
+      <p>A little something for every craving.</p>
+    </div>
+    <nav class="category-nav" aria-label="Menu categories">
+      <a href="#small-plates">Small Plates</a>
+      <a href="#main-dishes">Main Dishes</a>
+      <a href="#salads">Salads</a>
+      <a href="#drinks">Drinks</a>
+    </nav>
+    <div id="menu-sections"></div>
+    <noscript><p>Enable JavaScript to view the menu and use the basket.</p></noscript>
+  </main>
+
+  <a class="bottom-basket" href="basket.html">
+    <span class="basket-icon" aria-hidden="true"></span>
+    <span id="bottom-basket-count">0 items</span>
+    <strong>View Basket</strong>
+    <span id="bottom-basket-subtotal">£0.00</span>
+    <span aria-hidden="true">→</span>
+  </a>
+
+  <p id="basket-status" class="basket-feedback" role="status"></p>
+
+  <dialog class="menu-dialog" id="detail-dialog" aria-labelledby="detail-name">
+    <form method="dialog" class="dialog-actions"><button type="submit">Close</button></form>
+    <div class="food-visual" id="detail-visual"></div>
+    <h2 id="detail-name"></h2>
+    <p id="detail-description"></p>
+    <div id="detail-flavour"></div>
+    <div class="card-footer">
+      <strong id="detail-price"></strong>
+      <button class="order-button" id="detail-add" type="button">Add to basket</button>
+    </div>
+  </dialog>
+
+  <template id="food-card-template">
+    <article class="food-card">
+      <button class="food-visual food-photo-button" type="button"></button>
+      <div class="card-copy">
+        <h3><button class="food-name" type="button"></button></h3>
+        <p class="food-description"></p>
+        <div class="card-flavour"></div>
+        <div class="card-footer">
+          <strong class="food-price"></strong>
+          <button class="order-button" type="button">Add to basket</button>
+          <div class="menu-quantity" role="group" aria-label="Quantity" hidden>
+            <button class="quantity-minus" type="button">−</button>
+            <span class="quantity-value" role="status" aria-atomic="true"></span>
+            <button class="quantity-plus" type="button">+</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

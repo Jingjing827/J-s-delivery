@@ -1,0 +1,51 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Basket | J’s Delivery</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="menu.css">
+  <link rel="stylesheet" href="order.css">
+  <script src="menu-data.js" defer></script>
+  <script src="basket-store.js" defer></script>
+  <script src="order.js" defer></script>
+</head>
+<body class="menu-page order-page" data-order-page="basket">
+  <header class="menu-header">
+    <div class="menu-shell menu-header-inner">
+      <a class="home-link" href="menu.html">Menu</a>
+      <a class="menu-brand" href="index.html">J’s Delivery</a>
+      <a class="basket-toggle" id="basket-toggle" href="basket.html" aria-label="Basket, 0 items">
+        <span class="basket-icon" aria-hidden="true"></span>
+        <span class="basket-count" id="basket-count" aria-hidden="true">0</span>
+      </a>
+    </div>
+  </header>
+  <main class="menu-shell order-shell">
+    <noscript><p>Enable JavaScript to use the basket and demo checkout.</p></noscript>
+    <div class="menu-intro"><h1>Your Basket</h1></div>
+    <p id="order-status" class="visually-hidden" role="status"></p>
+    <div class="order-layout">
+      <section class="order-panel" aria-labelledby="basket-items-heading">
+        <h2 id="basket-items-heading">Basket items</h2>
+        <p id="order-empty" hidden>Your basket is empty. Something delicious is waiting on the menu.</p>
+        <ul class="order-items basket-items" id="order-items"></ul>
+        <div class="order-actions">
+          <a class="order-secondary" id="continue-shopping" href="menu.html">Continue Shopping</a>
+          <a class="order-button" id="checkout-link" href="checkout.html" hidden>Proceed to Checkout</a>
+        </div>
+      </section>
+      <section class="order-panel" id="order-summary" aria-labelledby="basket-summary-heading" hidden>
+        <h2 id="basket-summary-heading">Order summary</h2>
+        <dl class="order-totals">
+          <div><dt>Subtotal</dt><dd data-total="subtotal"></dd></div>
+          <div><dt>Delivery fee</dt><dd data-total="delivery"></dd></div>
+          <div><dt>Service fee</dt><dd data-total="service"></dd></div>
+          <div class="grand-total"><dt>Total</dt><dd data-total="total"></dd></div>
+        </dl>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

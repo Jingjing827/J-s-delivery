@@ -1,0 +1,45 @@
+﻿/* Ordering pages reuse the menu palette, background, navigation and buttons. */
+.order-shell { padding-bottom: 4rem; }
+.order-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.order-panel { background: var(--cream); border: 1px solid rgb(146 97 61 / 40%); border-radius: 1rem; padding: clamp(1rem, 3vw, 1.5rem); box-shadow: 0 0.25rem 0.7rem rgb(80 53 38 / 8%); }
+.order-panel h2 { margin: 0 0 1rem; }
+.order-panel p { line-height: 1.5; }
+.order-layout .order-panel, .order-form-fields { min-width: 0; }
+.order-items { padding: 0; margin: 0; list-style: none; }
+.order-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 0.75rem; padding-block: 1rem; }
+.order-item + .order-item { border-top: 1px solid rgb(146 97 61 / 32%); }
+.basket-items .order-item { grid-template-columns: clamp(3rem, 8vw, 5.5rem) minmax(0, 1fr) auto; }
+.order-item img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 0.55rem; }
+.order-item h3 { font-size: 1.06rem; margin: 0; }
+.order-item p { margin: 0.32rem 0 0; }
+.quantity-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.65rem; }
+.quantity-controls span { min-width: 2ch; text-align: center; }
+.order-secondary, .order-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-decoration: none; }
+.order-secondary { padding: 0.35rem 0.65rem; border: 1px solid var(--wood); border-radius: 0.5rem; color: var(--text); background: var(--cream); font: inherit; cursor: pointer; }
+.order-secondary:hover { background: var(--background); }
+.order-page [hidden] { display: none !important; }
+.order-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.2rem; }
+.order-totals { margin: 0.7rem 0 0; }
+.order-totals div { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; padding-block: 0.35rem; }
+.order-totals dd { margin: 0; }
+.order-totals .grand-total { margin-top: 0.55rem; padding-top: 0.9rem; border-top: 1px solid var(--wood); font-size: 1.2rem; font-weight: bold; }
+.order-form-fields { display: grid; gap: 1.25rem; }
+.order-fields { display: grid; gap: 0.85rem; }
+.order-fields label { display: grid; gap: 0.3rem; }
+.order-fields input, .order-fields textarea { width: 100%; min-height: 44px; padding: 0.55rem; border: 1px solid var(--wood); border-radius: 0.45rem; background: #fffaf4; color: inherit; font: inherit; }
+.order-fields textarea { resize: vertical; }
+.order-payment { margin: 0; min-width: 0; }
+.order-payment legend { padding-inline: 0.3rem; font-weight: bold; font-size: 1.35rem; }
+.order-payment label { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; }
+.demo-card { display: inline-block; padding: 0.6rem 0.85rem; border-radius: 0.5rem; background: var(--background); }
+.order-confirmation { max-width: 35rem; margin: clamp(3rem, 10vw, 7rem) auto; text-align: center; }
+.order-confirmation h1 { font-size: clamp(2.3rem, 6vw, 3.6rem); font-style: italic; }
+.order-confirmation [role="status"] { margin-bottom: 0; }
+
+@media (max-width: 49rem) {
+  .order-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 25rem) {
+  .basket-items .order-item { grid-template-columns: 3rem minmax(0, 1fr); }
+  .basket-items .order-item > strong { grid-column: 2; }
+}

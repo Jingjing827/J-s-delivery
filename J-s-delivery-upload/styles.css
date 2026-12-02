@@ -1,0 +1,211 @@
+﻿:root {
+  --background: #F6DFC8;
+  --cream: #FFF5E9;
+  --button: #B85E32;
+  --wood: #92613D;
+  --text: #503526;
+  --floral-pattern: url('assets/floral-pattern.png');
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--background);
+  /* An apricot overlay softens the full-page floral pattern behind the text. */
+  background-image: linear-gradient(rgb(246 223 200 / 78%), rgb(246 223 200 / 78%)),
+    var(--floral-pattern);
+  background-size: auto, clamp(18rem, 38vw, 30rem) auto;
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.page {
+  width: min(100% - 3rem, 68rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  padding-top: 1.25rem;
+  text-align: center;
+  font-size: 1.55rem;
+  font-weight: bold;
+}
+
+.site-header::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 2px;
+  margin-top: 1rem;
+  background: var(--wood);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  max-width: 64rem;
+  margin-inline: auto;
+  padding-block: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.hero-copy {
+  position: relative;
+  padding-block: 0.75rem;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.25vw, 2.6rem);
+  font-weight: normal;
+  line-height: 1.15;
+}
+
+.hero-name {
+  display: block;
+  margin-top: 0.12em;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  letter-spacing: -0.045em;
+  font-style: italic;
+  font-weight: bold;
+}
+
+.subtitle {
+  margin: clamp(1.65rem, 3vw, 2.25rem) 0 clamp(1.9rem, 3.5vw, 2.65rem);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  line-height: 1.5;
+}
+
+.menu-action {
+  display: inline-grid;
+  grid-template-columns: 1rem auto 1rem;
+  align-items: center;
+  gap: clamp(0.5rem, 2vw, 0.9rem);
+  max-width: 100%;
+}
+
+/* Three lines form the tines. The rounded shapes below make the head and handle. */
+.menu-fork {
+  position: relative;
+  display: block;
+  width: 14px;
+  height: 34px;
+  justify-self: center;
+  background:
+    linear-gradient(var(--wood), var(--wood)) 0 0 / 2px 12px no-repeat,
+    linear-gradient(var(--wood), var(--wood)) 6px 0 / 2px 12px no-repeat,
+    linear-gradient(var(--wood), var(--wood)) right top / 2px 12px no-repeat;
+  rotate: var(--fork-angle);
+  transition: rotate 180ms ease;
+}
+
+.menu-fork::before,
+.menu-fork::after {
+  content: "";
+  position: absolute;
+  border: 2px solid var(--wood);
+  box-sizing: border-box;
+}
+
+.menu-fork::before {
+  inset: 8px 0 auto;
+  height: 10px;
+  border-top: 0;
+  border-radius: 0 0 50% 50%;
+}
+
+.menu-fork::after {
+  top: 16px;
+  left: 4px;
+  width: 6px;
+  height: 18px;
+  border-radius: 5px;
+  background: #F9AD91;
+}
+
+.menu-fork-left { --fork-angle: 23deg; }
+.menu-fork-right { --fork-angle: -23deg; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu-fork { animation: fork-wiggle 650ms ease-in-out 2; }
+
+  .menu-action:hover .menu-fork-left,
+  .menu-action:focus-within .menu-fork-left { rotate: 34deg; }
+
+  .menu-action:hover .menu-fork-right,
+  .menu-action:focus-within .menu-fork-right { rotate: -34deg; }
+
+  @keyframes fork-wiggle {
+    0%, 100% { transform: rotate(0); }
+    30% { transform: rotate(9deg); }
+    65% { transform: rotate(-6deg); }
+  }
+}
+
+.menu-button {
+  display: inline-block;
+  padding: 0.88rem 1.35rem;
+  border-radius: 0.45rem;
+  background: var(--button);
+  color: var(--cream);
+  font: bold 1.2rem/1.2 Georgia, "Times New Roman", serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.menu-button:hover { background: #9D4D29; }
+
+.menu-button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+.menu-status {
+  position: absolute;
+  inset-inline: 0;
+  margin: 0.55rem 0 0;
+  font-size: 1rem;
+}
+
+.portrait {
+  width: 100%;
+  max-width: 31rem;
+  margin: 0;
+  justify-self: center;
+  padding: clamp(0.65rem, 1.5vw, 1rem);
+  border: 1px solid rgb(146 97 61 / 38%);
+  border-radius: 1.15rem;
+  background: linear-gradient(rgb(255 245 233 / 25%), rgb(255 245 233 / 25%)),
+    var(--floral-pattern) center / 17rem auto var(--cream);
+  box-shadow: 0 0.55rem 1.4rem rgb(80 53 38 / 10%);
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  /* Widen the visible composition while keeping the photograph undistorted. */
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 57%;
+  border-radius: 0.65rem;
+}
+
+/* Stack text above the portrait when the columns would become cramped. */
+@media (max-width: 44rem) {
+  .page { width: calc(100% - 2rem); }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .portrait { max-width: 29rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-button { transition: none; }
+}

@@ -1,0 +1,76 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | J’s Delivery</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="menu.css">
+  <link rel="stylesheet" href="order.css">
+  <script src="menu-data.js" defer></script>
+  <script src="basket-store.js" defer></script>
+  <script src="order.js" defer></script>
+</head>
+<body class="menu-page order-page" data-order-page="checkout">
+  <header class="menu-header">
+    <div class="menu-shell menu-header-inner">
+      <a class="home-link" href="basket.html">Basket</a>
+      <a class="menu-brand" href="index.html">J’s Delivery</a>
+      <a class="basket-toggle" id="basket-toggle" href="basket.html" aria-label="Basket, 0 items">
+        <span class="basket-icon" aria-hidden="true"></span>
+        <span class="basket-count" id="basket-count" aria-hidden="true">0</span>
+      </a>
+    </div>
+  </header>
+  <main class="menu-shell order-shell">
+    <noscript><p>Enable JavaScript to use the basket and demo checkout.</p></noscript>
+    <div id="checkout-content">
+      <div class="menu-intro"><h1>Checkout</h1></div>
+      <div class="order-panel" id="order-empty" hidden>
+        <p>Your basket is empty. Choose something from the menu to start your demo order.</p>
+        <a class="order-secondary" href="menu.html">Continue Shopping</a>
+      </div>
+      <form id="demo-checkout" class="order-layout" method="dialog" autocomplete="off" hidden>
+        <div class="order-form-fields">
+          <section class="order-panel" aria-labelledby="address-heading">
+            <h2 id="address-heading">Delivery Address</h2>
+            <p>Use the fictional address below or enter your own made-up details. Real personal information is not required.</p>
+            <div class="order-fields">
+              <label>Street address <input required value="12 Apricot Lane"></label>
+              <label>Apartment or flat number (optional) <input value="Flat 2"></label>
+              <label>City <input required value="Willowford"></label>
+              <label>Postcode <input required value="ZZ0 0ZZ"></label>
+              <label>Delivery instructions (optional) <textarea rows="2"></textarea></label>
+            </div>
+          </section>
+          <fieldset class="order-panel order-payment">
+            <legend>Payment Method</legend>
+            <p>This is a simulated checkout. No real payment will be taken.</p>
+            <label><input type="radio" name="demo-method" value="card" checked> Demo Credit / Debit Card</label>
+            <label><input type="radio" name="demo-method" value="wallet"> Demo Digital Wallet</label>
+            <p class="demo-card">Fictional card · •••• 4242</p>
+          </fieldset>
+        </div>
+        <section class="order-panel" id="order-summary" aria-labelledby="checkout-summary-heading">
+          <h2 id="checkout-summary-heading">Order Summary</h2>
+          <ul class="order-items" id="order-items"></ul>
+        <dl class="order-totals">
+          <div><dt>Subtotal</dt><dd data-total="subtotal"></dd></div>
+          <div><dt>Delivery fee</dt><dd data-total="delivery"></dd></div>
+          <div><dt>Service fee</dt><dd data-total="service"></dd></div>
+          <div class="grand-total"><dt>Total</dt><dd data-total="total"></dd></div>
+        </dl>
+          <div class="order-actions"><button class="order-button" id="pay-demo" type="submit" disabled>Pay — Demo</button></div>
+        </section>
+      </form>
+    </div>
+    <section class="order-panel order-confirmation" id="order-confirmation" hidden>
+      <h1 tabindex="-1">Order Confirmed!</h1>
+      <p>Thank you for your order.</p>
+      <p>Your food will be on its way soon.</p>
+      <button class="order-button" id="track-order" type="button">Track My Order</button>
+      <p id="track-status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
